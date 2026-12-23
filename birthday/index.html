@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0918">
-<title>生日快乐 · 给你的小惊喜</title>
+<title>有一封写给你的信，请拆开 ♡</title>
+<meta name="description" content="生日快乐。拆开这封信，里面藏着一份只属于你的小惊喜 ♡">
+<meta property="og:type" content="website">
+<meta property="og:title" content="有一封写给你的信，请拆开 ♡">
+<meta property="og:description" content="生日快乐。拆开这封信，里面藏着一份只属于你的小惊喜。">
+<meta property="og:image" content="https://www.qbmobile.icu/birthday/share-envelope.jpg">
+<meta property="og:url" content="https://www.qbmobile.icu/birthday/">
+<link rel="image_src" href="https://www.qbmobile.icu/birthday/share-envelope.jpg">
 <style>
   :root{
     --cream:#fff4ea;
@@ -248,6 +255,119 @@
   .gift.opened .gift-box{transform:scale(.78) translateY(20px);opacity:0;}
   .gift.opened .gift-glow{transform:scale(2.2);opacity:0;}
   .gift.opened .gift-tag{opacity:0;transform:translate(30px,20px) rotate(20deg);}
+
+  /* ---------- 信封开场 ---------- */
+  .envelope{
+    position:relative;
+    display:block;
+    width:min(350px,82vw);
+    aspect-ratio:1.46;
+    margin:12px 0 48px;
+    padding:0;
+    border:0;
+    background:none;
+    cursor:pointer;
+    perspective:1000px;
+    filter:drop-shadow(0 24px 36px rgba(0,0,0,.34));
+    animation:envFloat 4s ease-in-out infinite;
+  }
+  .env-back{
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    background:linear-gradient(160deg,#ffe9dd,#ffd1dc 60%,#f7aec6);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 0 -10px 20px rgba(180,80,120,.18);
+  }
+  .env-letter{
+    position:absolute;
+    left:7%;
+    right:7%;
+    bottom:9%;
+    height:79%;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:9%;
+    border-radius:8px;
+    background:linear-gradient(180deg,#fffdf9,#fff3ea);
+    box-shadow:0 -8px 24px rgba(0,0,0,.12);
+    transition:transform .9s cubic-bezier(.2,.8,.2,1);
+  }
+  .env-letter .to{
+    font-family:var(--serif);
+    font-size:clamp(19px,4.2vw,25px);
+    letter-spacing:.1em;
+    color:#8a3f5a;
+  }
+  .env-letter .small{
+    margin-top:6px;
+    font-family:var(--serif);
+    font-size:clamp(12px,2.5vw,15px);
+    letter-spacing:.18em;
+    color:#b56a82;
+  }
+  .env-front{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:62%;
+    z-index:3;
+    border-radius:0 0 14px 14px;
+    background:linear-gradient(170deg,#ffd9e2,#ffb4c9 55%,#ee8daf);
+    clip-path:polygon(0 0,50% 34%,100% 0,100% 100%,0 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.5);
+  }
+  .env-flap{
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    height:57%;
+    z-index:4;
+    border-radius:14px 14px 0 0;
+    background:linear-gradient(160deg,#ffdde5,#ffa6c3 58%,#e47fa4);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transform-style:preserve-3d;
+    transition:transform .85s cubic-bezier(.4,-.2,.3,1.4),z-index 0s .42s;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.6);
+  }
+  .env-seal{
+    position:absolute;
+    left:50%;
+    top:43%;
+    z-index:5;
+    width:54px;
+    height:54px;
+    transform:translate(-50%,-50%);
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffd0dc,#ff6f97 55%,#c23f6d);
+    box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.4);
+    color:#fff;
+    font-size:25px;
+    transition:opacity .3s ease,transform .5s ease;
+  }
+  .env-hint{
+    position:absolute;
+    left:50%;
+    bottom:-34px;
+    z-index:6;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    font-size:13px;
+    letter-spacing:.16em;
+    color:rgba(255,244,234,.58);
+  }
+  .envelope.opened{animation:none;}
+  .envelope.opened .env-flap{transform:rotateX(180deg);z-index:1;}
+  .envelope.opened .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(30deg);}
+  .envelope.opened .env-letter{transform:translateY(-34%);}
+  .envelope.opened .env-hint{opacity:0;transition:opacity .3s;}
 
   /* ---------- 主场景 ---------- */
   #main{position:relative;z-index:2;display:none;}
@@ -891,6 +1011,10 @@
     0%,100%{transform:translateY(0) rotate(-1.5deg);}
     50%{transform:translateY(-10px) rotate(1.5deg);}
   }
+  @keyframes envFloat{
+    0%,100%{transform:translateY(0) rotate(-1.2deg);}
+    50%{transform:translateY(-9px) rotate(1.2deg);}
+  }
   @keyframes pulseGlow{
     0%,100%{opacity:.65;transform:scale(.92);}
     50%{opacity:1;transform:scale(1.08);}
@@ -984,24 +1108,20 @@
 
 <section id="intro">
   <div class="intro-inner">
-    <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
-    <h1 class="intro-title">今天，有一份<br><em>只属于你</em>的惊喜</h1>
-    <p class="intro-sub">在打开之前，先深呼吸一下 ♡</p>
-    <button class="gift" id="giftBtn" type="button" aria-label="拆开礼物">
-      <span class="gift-glow"></span>
-      <span class="gift-lid">
-        <span class="ribbon-lid"></span>
-        <span class="bow bow-left"></span>
-        <span class="bow bow-right"></span>
-        <span class="bow-knot"></span>
+    <p class="eyebrow">A LETTER FOR YOU</p>
+    <h1 class="intro-title">今天，有一封<br><em>只写给你</em>的信</h1>
+    <p class="intro-sub">轻一点，把它拆开 ♡</p>
+    <button class="envelope" id="giftBtn" type="button" aria-label="拆开信封">
+      <span class="env-back"></span>
+      <span class="env-letter">
+        <span class="to">致 <span data-her>宝贝</span></span>
+        <span class="small">生日快乐</span>
       </span>
-      <span class="gift-box">
-        <span class="ribbon-v"></span>
-        <span class="ribbon-h"></span>
-      </span>
-      <span class="gift-tag">For You</span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">♡</span>
+      <span class="env-hint">点击信封，拆开它</span>
     </button>
-    <p class="gift-hint">轻轻点一下，拆开它</p>
   </div>
 </section>
 
@@ -1519,7 +1639,7 @@
     for (var i = 0; i < hers.length; i++) hers[i].textContent = config.herName;
     for (var j = 0; j < yous.length; j++) yous[j].textContent = config.yourName;
     for (var k = 0; k < dates.length; k++) dates[k].textContent = config.date;
-    document.title = '生日快乐 · ' + config.herName;
+    document.title = '有一封写给你的信 · ' + config.herName;
     renderPhotos();
     resetLetter();
   }
